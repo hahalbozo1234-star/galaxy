@@ -1,0 +1,514 @@
+/* All styles are stored in one css file because swup.js won't update the header when the page transitions */
+
+html {
+  overflow-x: hidden;
+  /* THEMES */
+  --background-color: #0e100f;
+  --h1: rgb(255, 255, 255);
+  --h2: rgb(255, 255, 255);
+  --gradient2: #9ddbf3;
+  --gradient3: #7a7a7b;
+  --input-border: rgb(255, 255, 255, 0.2);
+  --input-border-focus: #ffffff;
+  --circle-border: #333;
+  --button-background: rgb(49, 49, 49);
+  --button-background-light: #bdbdbdc9;
+  min-height: 2500px;
+}
+main {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--h1);
+  --width: 1440px;
+  z-index: 10;
+  overflow-x: hidden;
+  min-height: 2500px;
+}
+body {
+  overflow-x: hidden;
+  height: auto;
+  min-height: 2500px;
+}
+/*===========*/
+/*===========*/
+/*SCROLLBAR*/
+/*===========*/
+/*===========*/
+/* Firefox (uncomment to work in Firefox, although other properties will not work!)  */
+/** {
+  scrollbar-width: thin;
+  scrollbar-color: #767676 #C5C5C5;
+}*/
+
+/* Chrome, Edge and Safari */
+*::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+*::-webkit-scrollbar-track {
+  border-radius: 5px;
+  background-color: #C5C5C5;
+}
+
+*::-webkit-scrollbar-track:hover {
+  background-color: #C5C5C5;
+}
+
+*::-webkit-scrollbar-track:active {
+  background-color: #C5C5C5;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  background-color: #767676;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #575757;
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: #575757;
+}
+.background {
+  background-color: transparent;
+  backdrop-filter: blur(10px) brightness(0.6);
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: fixed;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  z-index: -10000;
+}
+.gradient-container {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  width: 90vw;
+}
+.gradient-2,
+.gradient-3 {
+  z-index: -10;
+}
+.gradient-2 {
+  opacity: 0;
+  position: absolute;
+  height: 384px;
+  width: 384px;
+  border-radius: 50%;
+  background-color: var(--gradient2);
+  top: -25.5rem;
+  left: 50%;
+  filter: blur(150px);
+  animation: ghostin 1s ease-out 0.7s forwards;
+}
+.gradient-3 {
+  position: absolute;
+  height: 404px;
+  width: 404px;
+  border-radius: 50%;
+  background-color: var(--gradient3);
+  top: -15.5rem;
+  left: 20%;
+  filter: blur(200px);
+  overflow-x: hidden;
+}
+
+#search {
+  opacity: 0;
+  animation: ghostin 1s ease-out 0.5s forwards;
+  font-size: 14px;
+  border-radius: 5px;
+  border: 2px solid var(--input-border);
+  outline: none;
+  background: none;
+  color: var(--h1);
+  width: 38rem;
+  background-image: url("/global/img/search.png");
+  background-size: 20px;
+  background-position: 10px 15px;
+  background-repeat: no-repeat;
+  padding: 15px 0px 15px 40px;
+  margin-bottom: 10vh;
+  transition-duration: 0.5s;
+}
+#search:focus {
+  transform: scale(1.05);
+  border: 2px solid var(--input-border-focus);
+}
+#controls {
+  background-color: var(--background-color);
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2.5rem;
+  display: flex;
+  justify-content: right;
+  align-items: center;
+  padding: 0 0.5rem;
+  gap: 0.5rem;
+}
+
+#controls button {
+  background: var(--button-background);
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+}
+
+#web {
+  z-index: 100000;
+  position: fixed;
+  top: 2.5rem;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(100% - 2.5rem);
+  border: none;
+  background: #212121;
+  user-select: none;
+}
+/* SETTING CSS */
+#gamesearch,
+.gamesearch {
+  font-size: 14px;
+  border: 1px solid var(--input-border);
+  border-top: 0px;
+  border-right: 0px;
+  border-left: 0px;
+  outline: none;
+  background: none;
+  color: var(--h1);
+  background-size: 20px;
+  background-position: 10px 15px;
+  background-repeat: no-repeat;
+  height: 20px;
+  margin-bottom: 2rem;
+  transition-duration: 0.3s;
+  padding: 15px 0px 15px 0px;
+  width: 297px;
+}
+#gamesearch {
+  border-bottom: 1px solid rgba(255, 255, 255, 0);
+  background-image: url("/global/img/search.png");
+  padding: 15px 0px 15px 40px;
+}
+#gamesearch:focus {
+  border-bottom: 1px solid rgb(255, 255, 255);
+}
+
+.h1game {
+  opacity: 0;
+  display: inline-block;
+}
+.settingmain {
+  height: 200vh;
+}
+#tabname::placeholder,
+.tabname::placeholder,
+#favicon::placeholder {
+  color: var(--button-background-light);
+}
+#tabname,
+.tabname,
+#favicon {
+  border-bottom: 2px solid var(--input-border);
+}
+#tabname:focus,
+.tabname:focus,
+#favicon:focus {
+  border-bottom: 1px solid var(--input-border-focus);
+}
+.settingTitle {
+  color: var(--h1);
+  margin-top: 5rem;
+  font-family: "IBM Plex Sans", serif;
+  font-weight: 300;
+  font-size: 5rem;
+  margin-top: 4rem;
+  margin-bottom: 5rem;
+}
+.settings {
+  width: 70vw;
+  height: 200vh;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.settingcontainer {
+  width: 100%;
+  opacity: 0;
+  animation: ghostin 0.3s ease 0.5s forwards;
+  transition-duration: 0.4s;
+  padding: 30px;
+}
+.settingcontainer:hover {
+  background-color: #ffffff0c;
+}
+.settingName {
+  font-family: "Open Sans";
+  font-weight: 500;
+  font-size: 1.5rem;
+}
+.settingDesc {
+  font-family: "Open Sans";
+  font-weight: 500;
+  font-size: 1rem;
+  color: #b1b1b1;
+}
+.settingBtn {
+  height: 50px;
+  overflow: hidden;
+  width: 100px;
+  z-index: 1;
+  background-color: var(--button-background);
+  border: none;
+  color: var(--h2);
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+  transition-duration: 0.3s;
+}
+.circle {
+  cursor: pointer;
+  transition: color 0.3s, transform 0.3s, box-shadow 0.3s;
+  appearance: none;
+  position: relative;
+  box-sizing: content-box;
+  font-size: 2.4em;
+  height: 1em;
+  aspect-ratio: 2;
+  border: max(1px, 0.025em) solid var(--circle-border);
+  border-radius: 1em;
+  background: linear-gradient(#0003, #0000) 85% 50% / 23% 10%,
+    linear-gradient(#777 0 0) 85% 50% / 23% 10%, linear-gradient(#0002 0 0),
+    var(--circle-border);
+  background-repeat: no-repeat;
+  box-shadow: 0.05em 0.05em 0.1em #0002, inset 0 0 0.05em -0.025em #fff5,
+    inset 0 0 0.2em #0002;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.5em;
+    transform: translate(-50%, -50%);
+    height: 50%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 50% 50%,
+        var(--circle-border) calc(0.17em - 1px),
+        #0000 0.17em
+      ),
+      radial-gradient(
+        circle at 53% 53%,
+        var(--circle-border) 0.1em,
+        #0000 0.18em
+      ),
+      #eee;
+    box-shadow: inset 0 0 0.04em #0003, inset 0.015em 0.015em 0.05em #0004;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    height: 90%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid #0000;
+    top: 50%;
+    left: 0.5em;
+    transform: translate(-50%, -50%);
+    transition: left 0.3s;
+    background: radial-gradient(at 30% 30%, #ffffff08, #0002)
+      var(--circle-border);
+    box-shadow: max(1px, 0.05em) max(1px, 0.05em) 0.05em #0002,
+      inset 0 0 max(1px, 0.05em) -0.04em #fff;
+  }
+
+  &:checked {
+    &::after {
+      left: calc(100% - 0.5em);
+    }
+  }
+
+  &[disabled] {
+    opacity: 0.25;
+  }
+}
+.circle:hover,
+button:hover {
+  box-shadow: 0 0 30px var(--input-border);
+}
+.dropdown,
+.prxydropdown {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  height: 0vh;
+  width: 20vh;
+  transition: 0.3s;
+}
+.dropdown a,
+.prxydropdown a {
+  font-family: Open Sans;
+  transition: 0.4s;
+  background-color: #0000004f;
+}
+.dropdown a:hover,
+.prxydropdown a:hover {
+  background-color: #00000002;
+}
+.tabpresets {
+  text-align: center;
+  cursor: pointer;
+  padding: 14px;
+}
+.settingcontainer:hover .dropdown {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  height: 305px;
+}
+.settingcontainer:hover .prxydropdown {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  height: 170px;
+}
+.pp {
+  color: var(--h1);
+  font-family: "Open Sans";
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 20px;
+}
+.footer {
+  position: absolute;
+  bottom: -900px;
+}
+@media (max-width: 768px) {
+  .settingTitle {
+    font-size: 4rem;
+  }
+}
+@media (max-width: 500px) {
+  .settingTitle {
+    font-size: 2.5rem;
+  }
+}
+@media (max-width: 350px) {
+  .settingTitle {
+    display: block;
+    font-size: 1rem;
+  }
+}
+@media (max-width: 250px) {
+  .settingTitle {
+    display: block;
+    font-size: 0.5rem;
+    letter-spacing: 0px;
+  }
+}
+
+@keyframes ghostin {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes navloader {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+/* PRIVACY POLICY */
+.container {
+  opacity: 0;
+  animation: ghostin 1s ease-out 0.5s forwards;
+  width: 80%;
+  margin: 20px auto;
+  background-color: rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 8px;
+  font-family: "IBM Plex Sans", serif;
+  font-weight: 300;
+}
+.contaienr h1,
+.container h2 {
+  color: var(--h1);
+  font-family: "Open Sans";
+  font-weight: 500;
+}
+.container ul {
+  list-style-type: none;
+  padding: 0;
+}
+.container li {
+  margin-bottom: 10px;
+}
+.container p {
+  margin-bottom: 15px;
+}
+
+/*SWUP.JS*/
+
+.transition-fade {
+  opacity: 1;
+  transition: 350ms;
+}
+html.is-animating .transition-fade {
+  opacity: 0;
+  filter: blur(10px);
+}
+.bgSelector {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  width: 55vw;
+  height: 18vh;
+}
+.bgAll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  cursor: pointer;
+  width: 30%;
+  height: 100%;
+}
+.bgImg {
+  height: 100%;
+  width: 100%;
+  border-radius: 10px;
+}
+.filler {
+  position: absolute;
+  opacity: 0;
+}
